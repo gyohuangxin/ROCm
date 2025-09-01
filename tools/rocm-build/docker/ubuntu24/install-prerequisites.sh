@@ -25,13 +25,20 @@ pip3 install CppHeaderParser argparse lxml recommonmark jinja2==3.0.0 \
 # Allow sudo for everyone user
 echo 'ALL ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/everyone
 
-wget https://repo.radeon.com/amdgpu-install/6.3/ubuntu/noble/amdgpu-install_6.3.60300-1_all.deb
-apt install -y ./amdgpu-install_6.3.60300-1_all.deb
-apt update
-apt install -y libva-amdgpu-dev libdrm-amdgpu-dev 
-rm -rf /etc/apt/sources.list.d/amdgpu.list /etc/apt/sources.list.d/amdgpu-proprietary.list ./amdgpu-install_6.3.60300-1_all.deb
-apt autoremove -y --purge amdgpu-install
-apt update
+# wget https://repo.radeon.com/amdgpu-install/6.3/ubuntu/noble/amdgpu-install_6.3.60300-1_all.deb
+# apt install -y ./amdgpu-install_6.3.60300-1_all.deb
+# apt update
+# apt install -y libva-amdgpu-dev libdrm-amdgpu-dev 
+# rm -rf /etc/apt/sources.list.d/amdgpu.list /etc/apt/sources.list.d/amdgpu-proprietary.list ./amdgpu-install_6.3.60300-1_all.deb
+# apt autoremove -y --purge amdgpu-install
+# apt update
+
+wget -N -P /tmp/ https://artifactory-cdn.amd.com/artifactory/list/amdgpu-deb/amdgpu-install-internal_7.0-24.04-1_all.deb
+sudo apt update
+sudo apt-get install /tmp/amdgpu-install-internal_7.0-24.04-1_all.deb
+sh -c 'echo deb [arch=amd64 trusted=yes] https://compute-artifactory.amd.com/artifactory/list/rocm-release-archive-24.04-deb/ 7.0 rel-38 > /etc/apt/sources.list.d/rocm-build.list'
+sudo amdgpu-repo --amdgpu-build=2193521
+sudo amdgpu-install --usecase=rocm
 
 
 # Install OCaml packages to build LLVM's OCaml bindings to be used in lightning compiler test pipeline
